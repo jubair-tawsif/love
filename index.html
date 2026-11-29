@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Our Love Story — For You</title>
+  <title>Our Love Story — For Anika Abtahi Lamia</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -17,7 +17,7 @@
       --gold-accent: #d97706;
       --text-dark: #2a1820;
       --text-muted: #6e4e5b;
-      --glass-bg: rgba(255, 255, 255, 0.82);
+      --glass-bg: rgba(255, 255, 255, 0.85);
       --glass-border: rgba(244, 63, 94, 0.16);
       --shadow-soft: 0 18px 40px -12px rgba(159, 18, 57, 0.14);
       --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
@@ -40,14 +40,6 @@
       background: radial-gradient(circle at top left, #ffe4e6 0%, #fff9fa 45%, #fdf2f8 100%);
       min-height: 100vh;
       overflow-x: hidden;
-      padding-bottom: 92px; /* Space for mobile bottom nav */
-    }
-
-    @media (min-width: 768px) {
-      body {
-        padding-top: 84px;
-        padding-bottom: 40px;
-      }
     }
 
     /* Ambient Floating Petals */
@@ -81,6 +73,157 @@
       100% {
         transform: translateY(-110vh) rotate(360deg) scale(1.2);
         opacity: 0;
+      }
+    }
+
+    /* ================= SECURITY GATE / SURVEY ================= */
+    .auth-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at top left, #ffe4e6 0%, #fff9fa 48%, #fce7f3 100%);
+      transition: opacity 0.65s var(--transition-smooth), visibility 0.65s ease;
+    }
+
+    .auth-gate.unlocked {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .auth-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(244, 63, 94, 0.22);
+      border-radius: 30px;
+      width: 100%;
+      max-width: 440px;
+      padding: 36px 28px;
+      box-shadow: 0 24px 60px rgba(159, 18, 57, 0.16);
+      text-align: center;
+      position: relative;
+      z-index: 10;
+    }
+
+    .auth-card.shake {
+      animation: cardShake 0.45s ease;
+    }
+
+    @keyframes cardShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-10px); }
+      40% { transform: translateX(10px); }
+      60% { transform: translateX(-7px); }
+      80% { transform: translateX(7px); }
+    }
+
+    .lock-badge {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--rose-primary), #fb7185);
+      color: #ffffff;
+      font-size: 1.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 24px rgba(225, 29, 72, 0.3);
+    }
+
+    .auth-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+
+    .auth-subtitle {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+      line-height: 1.5;
+    }
+
+    .auth-field {
+      text-align: left;
+      margin-bottom: 14px;
+    }
+
+    .auth-field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--rose-deep);
+      margin-bottom: 5px;
+    }
+
+    .auth-field input {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 14px;
+      border: 1px solid rgba(244, 63, 94, 0.25);
+      background: #fffafb;
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--text-dark);
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .auth-field input:focus {
+      border-color: var(--rose-primary);
+      box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.14);
+      background: #ffffff;
+    }
+
+    .auth-error {
+      color: #be123c;
+      background: #ffe4e6;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .auth-error.visible {
+      display: block;
+    }
+
+    /* ================= PROTECTED SITE WRAPPER ================= */
+    #protectedApp {
+      display: none;
+      padding-bottom: 92px;
+    }
+
+    #protectedApp.revealed {
+      display: block;
+      animation: appFadeIn 0.8s var(--transition-smooth) forwards;
+    }
+
+    @media (min-width: 768px) {
+      #protectedApp {
+        padding-top: 84px;
+        padding-bottom: 40px;
+      }
+    }
+
+    @keyframes appFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
       }
     }
 
@@ -153,7 +296,7 @@
       background: rgba(255, 228, 230, 0.5);
     }
 
-    /* Top Personalize Trigger */
+    /* Top Header */
     .top-bar {
       position: relative;
       z-index: 20;
@@ -161,39 +304,18 @@
       margin: 0 auto;
       padding: 16px 20px 4px;
       display: flex;
-      justify-content: space-between;
+      justify-content: center;
       align-items: center;
     }
 
     .brand-badge {
       font-family: 'Dancing Script', cursive;
-      font-size: 1.55rem;
+      font-size: 1.7rem;
       font-weight: 700;
       color: var(--rose-deep);
       display: flex;
       align-items: center;
       gap: 6px;
-    }
-
-    .edit-trigger {
-      background: var(--glass-bg);
-      border: 1px solid var(--glass-border);
-      color: var(--rose-deep);
-      padding: 8px 15px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 0 4px 12px rgba(159, 18, 57, 0.08);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .edit-trigger:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(159, 18, 57, 0.14);
     }
 
     /* Multi-Page Views */
@@ -530,30 +652,6 @@
       transform: scale(1.06);
     }
 
-    .upload-badge {
-      position: absolute;
-      bottom: 10px;
-      right: 10px;
-      background: rgba(255, 255, 255, 0.92);
-      color: var(--rose-deep);
-      border: none;
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      transition: background 0.2s ease;
-    }
-
-    .upload-badge:hover {
-      background: #ffffff;
-      color: var(--rose-primary);
-    }
-
     .polaroid-caption {
       margin-top: 14px;
       text-align: center;
@@ -721,7 +819,7 @@
       box-shadow: var(--shadow-soft);
     }
 
-    /* ================= MODALS (LIGHTBOX & CUSTOMIZER) ================= */
+    /* ================= LIGHTBOX MODAL ================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -770,36 +868,6 @@
       cursor: pointer;
     }
 
-    .form-group {
-      margin-bottom: 14px;
-      text-align: left;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text-dark);
-      margin-bottom: 5px;
-    }
-
-    .form-group input,
-    .form-group textarea {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 14px;
-      border: 1px solid rgba(244, 63, 94, 0.25);
-      font-family: inherit;
-      font-size: 0.92rem;
-      outline: none;
-    }
-
-    .form-group input:focus,
-    .form-group textarea:focus {
-      border-color: var(--rose-primary);
-      box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.12);
-    }
-
     /* Burst Hearts on Hug Click */
     .burst-heart {
       position: fixed;
@@ -826,278 +894,322 @@
   <!-- Floating Ambient Hearts -->
   <div class="ambient-bg" id="ambientBg"></div>
 
-  <!-- Top Header -->
-  <header class="top-bar">
-    <div class="brand-badge">♥ For <span id="headerHerName">My Love</span></div>
-    <button class="edit-trigger" onclick="openCustomizer()">✏️ Personalize</button>
-  </header>
+  <!-- ==================== SECURITY SURVEY GATE ==================== -->
+  <div class="auth-gate" id="authGate">
+    <div class="auth-card" id="authCard">
+      <div class="lock-badge">🔒</div>
+      <h1 class="auth-title">Private Keepsake</h1>
+      <p class="auth-subtitle">This little corner of the internet was made exclusively for one special person. Answer these 3 questions to unlock.</p>
 
-  <!-- Multi-Page Navigation -->
-  <nav class="navbar" aria-label="Main Navigation">
-    <button class="nav-btn active" data-target="page-home" onclick="switchPage('page-home', this)">
-      <span>✨</span><span>Home</span>
-    </button>
-    <button class="nav-btn" data-target="page-letter" onclick="switchPage('page-letter', this)">
-      <span>💌</span><span>Letter</span>
-    </button>
-    <button class="nav-btn" data-target="page-memories" onclick="switchPage('page-memories', this)">
-      <span>📸</span><span>Memories</span>
-    </button>
-    <button class="nav-btn" data-target="page-story" onclick="switchPage('page-story', this)">
-      <span>🕰️</span><span>Our Story</span>
-    </button>
-    <button class="nav-btn" data-target="page-reasons" onclick="switchPage('page-reasons', this)">
-      <span>💖</span><span>For You</span>
-    </button>
-  </nav>
-
-  <main class="container">
-
-    <!-- ==================== PAGE 1: HOME ==================== -->
-    <section id="page-home" class="page-view active">
-      <div class="hero-card">
-        <span class="pill-tag">A Little Corner of the Internet Just For You</span>
-        <h1 class="serif-title hero-heading">
-          Every Day With You Feels Like <span class="script-accent" id="heroHerName">Magic</span>
-        </h1>
-        <p class="hero-sub" id="heroSubtitle">
-          From the smallest laughs to our quietest moments together, you have turned ordinary days into my favorite memories. Here is a little keepsake I made to remind you how deeply you are loved.
-        </p>
-
-        <div class="counter-grid" aria-label="Time Together Counter">
-          <div class="counter-box">
-            <span class="counter-num" id="countDays">365</span>
-            <span class="counter-label">Days</span>
-          </div>
-          <div class="counter-box">
-            <span class="counter-num" id="countHours">14</span>
-            <span class="counter-label">Hours</span>
-          </div>
-          <div class="counter-box">
-            <span class="counter-num" id="countMins">28</span>
-            <span class="counter-label">Minutes</span>
-          </div>
-          <div class="counter-box">
-            <span class="counter-num" id="countSecs">45</span>
-            <span class="counter-label">Seconds</span>
-          </div>
+      <form id="surveyForm" onsubmit="verifyGirlfriend(event)">
+        <div class="auth-field">
+          <label for="qFullName">1. What is your full name?</label>
+          <input type="text" id="qFullName" placeholder="Enter your full name" autocomplete="off" required />
         </div>
 
-        <div class="cta-group">
-          <button class="btn-primary" onclick="goToNav('page-letter')">Read My Love Letter 💌</button>
-          <button class="btn-secondary" onclick="goToNav('page-memories')">Explore Our Memories 📸</button>
+        <div class="auth-field">
+          <label for="qBirthday">2. When is your birthday?</label>
+          <input type="text" id="qBirthday" placeholder="e.g., 29 March" autocomplete="off" required />
         </div>
-      </div>
-    </section>
 
-    <!-- ==================== PAGE 2: LOVE LETTER ==================== -->
-    <section id="page-letter" class="page-view">
-      <div class="section-header">
-        <h2 class="serif-title">Words From My Heart</h2>
-        <p>Tap the wax seal below to open your letter</p>
-      </div>
+        <div class="auth-field">
+          <label for="qPassword">3. Secret Password</label>
+          <input type="password" id="qPassword" placeholder="Enter secret password" required />
+        </div>
 
-      <div class="letter-wrapper">
-        <div class="envelope-container" id="envelopeBox" onclick="openEnvelope()">
-          <div class="envelope-card">
-            <div class="wax-seal">♥</div>
-            <h3 class="serif-title" style="font-size: 1.7rem; margin-bottom: 6px;">
-              For <span id="envelopeHerName">My Favorite Person</span>
-            </h3>
-            <p style="color: var(--text-muted); font-size: 0.9rem;">Tap to break the seal & read</p>
+        <div class="auth-error" id="authError">
+          Hmm, those answers don't match my favorite person. Please try again! ♥
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%; margin-top: 6px;">
+          Unlock My Surprise 💖
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== PROTECTED WEBSITE CONTENT ==================== -->
+  <div id="protectedApp">
+
+    <!-- Top Header (Read-Only) -->
+    <header class="top-bar">
+      <div class="brand-badge">♥ For Anika Abtahi Lamia ♥</div>
+    </header>
+
+    <!-- Multi-Page Navigation -->
+    <nav class="navbar" aria-label="Main Navigation">
+      <button class="nav-btn active" data-target="page-home" onclick="switchPage('page-home', this)">
+        <span>✨</span><span>Home</span>
+      </button>
+      <button class="nav-btn" data-target="page-letter" onclick="switchPage('page-letter', this)">
+        <span>💌</span><span>Letter</span>
+      </button>
+      <button class="nav-btn" data-target="page-memories" onclick="switchPage('page-memories', this)">
+        <span>📸</span><span>Memories</span>
+      </button>
+      <button class="nav-btn" data-target="page-story" onclick="switchPage('page-story', this)">
+        <span>🕰️</span><span>Our Story</span>
+      </button>
+      <button class="nav-btn" data-target="page-reasons" onclick="switchPage('page-reasons', this)">
+        <span>💖</span><span>For You</span>
+      </button>
+    </nav>
+
+    <main class="container">
+
+      <!-- ==================== PAGE 1: HOME ==================== -->
+      <section id="page-home" class="page-view active">
+        <div class="hero-card">
+          <span class="pill-tag">A Little Corner of the Internet Just For You</span>
+          <h1 class="serif-title hero-heading">
+            Every Day With You Feels Like <span class="script-accent">Magic, Lamia</span>
+          </h1>
+          <p class="hero-sub">
+            From the smallest laughs to our quietest moments together, you have turned ordinary days into my favorite memories. Here is a little keepsake I made to remind you how deeply you are loved.
+          </p>
+
+          <div class="counter-grid" aria-label="Time Together Counter">
+            <div class="counter-box">
+              <span class="counter-num" id="countDays">365</span>
+              <span class="counter-label">Days</span>
+            </div>
+            <div class="counter-box">
+              <span class="counter-num" id="countHours">14</span>
+              <span class="counter-label">Hours</span>
+            </div>
+            <div class="counter-box">
+              <span class="counter-num" id="countMins">28</span>
+              <span class="counter-label">Minutes</span>
+            </div>
+            <div class="counter-box">
+              <span class="counter-num" id="countSecs">45</span>
+              <span class="counter-label">Seconds</span>
+            </div>
+          </div>
+
+          <div class="cta-group">
+            <button class="btn-primary" onclick="goToNav('page-letter')">Read My Love Letter 💌</button>
+            <button class="btn-secondary" onclick="goToNav('page-memories')">Explore Our Memories 📸</button>
           </div>
         </div>
+      </section>
 
-        <article class="letter-paper" id="letterPaper">
-          <div class="letter-salutation">My Dearest <span id="letterHerName">Love</span>,</div>
-          <div class="letter-body" id="letterContent">Sometimes I pause and realize how lucky I am that out of everyone in this world, our paths crossed. You bring warmth into rooms just by walking into them, and your kindness makes me want to be a better person every single day.
+      <!-- ==================== PAGE 2: LOVE LETTER ==================== -->
+      <section id="page-letter" class="page-view">
+        <div class="section-header">
+          <h2 class="serif-title">Words From My Heart</h2>
+          <p>Tap the wax seal below to open your letter</p>
+        </div>
+
+        <div class="letter-wrapper">
+          <div class="envelope-container" id="envelopeBox" onclick="openEnvelope()">
+            <div class="envelope-card">
+              <div class="wax-seal">♥</div>
+              <h3 class="serif-title" style="font-size: 1.7rem; margin-bottom: 6px;">
+                For Anika Abtahi Lamia
+              </h3>
+              <p style="color: var(--text-muted); font-size: 0.9rem;">Tap to break the seal & read</p>
+            </div>
+          </div>
+
+          <article class="letter-paper" id="letterPaper">
+            <div class="letter-salutation">My Dearest Lamia,</div>
+            <div class="letter-body">Sometimes I pause and realize how lucky I am that out of everyone in this world, our paths crossed. You bring warmth into rooms just by walking into them, and your kindness makes me want to be a better person every single day.
 
 Thank you for your patience, your infectious laugh, and the way you understand me even when I don't say a word. Whether we are celebrating big milestones or simply sharing a quiet evening, every moment with you is a treasure I never take for granted.
 
 No matter where life takes us next, my favorite place will always be right beside you.</div>
-          <div class="letter-signoff">Forever yours,<br /><span id="letterMyName">Yours Always</span> ♥</div>
-        </article>
-      </div>
-    </section>
+            <div class="letter-signoff">Forever yours,<br />Yours Always ♥</div>
+          </article>
+        </div>
+      </section>
 
-    <!-- ==================== PAGE 3: PHOTO TEMPLATES ==================== -->
-    <section id="page-memories" class="page-view">
-      <div class="section-header">
-        <h2 class="serif-title">Our Polaroid Keepsakes</h2>
-        <p>Tap any photo to view full screen, or tap <strong>Add Photo</strong> to place your own pictures</p>
-      </div>
-
-      <div class="gallery-grid" id="galleryGrid">
-        <!-- Cards injected via JavaScript -->
-      </div>
-    </section>
-
-    <!-- ==================== PAGE 4: OUR STORY TIMELINE ==================== -->
-    <section id="page-story" class="page-view">
-      <div class="section-header">
-        <h2 class="serif-title">Chapters of Us</h2>
-        <p>Little milestones that brought us here</p>
-      </div>
-
-      <div class="timeline">
-        <div class="timeline-item">
-          <span class="timeline-dot"></span>
-          <div class="timeline-date">Chapter I • The Beginning</div>
-          <h3 class="timeline-title">The First Spark</h3>
-          <p class="timeline-desc">The moment our first conversation started and time suddenly seemed to move twice as fast. I knew right away there was something unforgettable about you.</p>
+      <!-- ==================== PAGE 3: PHOTO TEMPLATES ==================== -->
+      <section id="page-memories" class="page-view">
+        <div class="section-header">
+          <h2 class="serif-title">Our Polaroid Keepsakes</h2>
+          <p>Tap any frame to view full screen</p>
         </div>
 
-        <div class="timeline-item">
-          <span class="timeline-dot"></span>
-          <div class="timeline-date">Chapter II • Falling Closer</div>
-          <h3 class="timeline-title">Endless Late-Night Talks</h3>
-          <p class="timeline-desc">Sharing songs, random jokes, dreams, and stories until neither of us wanted to say goodnight first.</p>
+        <div class="gallery-grid" id="galleryGrid">
+          <!-- Cards injected via JavaScript -->
+        </div>
+      </section>
+
+      <!-- ==================== PAGE 4: OUR STORY TIMELINE ==================== -->
+      <section id="page-story" class="page-view">
+        <div class="section-header">
+          <h2 class="serif-title">Chapters of Us</h2>
+          <p>Little milestones that brought us here</p>
         </div>
 
-        <div class="timeline-item">
-          <span class="timeline-dot"></span>
-          <div class="timeline-date">Chapter III • Favorite Adventures</div>
-          <h3 class="timeline-title">Making Ordinary Days Special</h3>
-          <p class="timeline-desc">Coffee runs, spontaneous walks, and laughing until our stomachs hurt—proving that the best place to be is simply together.</p>
+        <div class="timeline">
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <div class="timeline-date">Chapter I • The Beginning</div>
+            <h3 class="timeline-title">The First Spark</h3>
+            <p class="timeline-desc">The moment our first conversation started and time suddenly seemed to move twice as fast. I knew right away there was something unforgettable about you.</p>
+          </div>
+
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <div class="timeline-date">Chapter II • Falling Closer</div>
+            <h3 class="timeline-title">Endless Late-Night Talks</h3>
+            <p class="timeline-desc">Sharing songs, random jokes, dreams, and stories until neither of us wanted to say goodnight first.</p>
+          </div>
+
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <div class="timeline-date">Chapter III • Favorite Adventures</div>
+            <h3 class="timeline-title">Making Ordinary Days Special</h3>
+            <p class="timeline-desc">Coffee runs, spontaneous walks, and laughing until our stomachs hurt—proving that the best place to be is simply together.</p>
+          </div>
+
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <div class="timeline-date">Chapter IV • Right Now & Always</div>
+            <h3 class="timeline-title">Still My Favorite Person</h3>
+            <p class="timeline-desc">Every day I find new reasons to admire you, and I can't wait for all the chapters still waiting for us ahead.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE 5: REASONS & SURPRISE ==================== -->
+      <section id="page-reasons" class="page-view">
+        <div class="section-header">
+          <h2 class="serif-title">6 Little Reasons I Adore You</h2>
+          <p>Tap each card to flip it over</p>
         </div>
 
-        <div class="timeline-item">
-          <span class="timeline-dot"></span>
-          <div class="timeline-date">Chapter IV • Right Now & Always</div>
-          <h3 class="timeline-title">Still My Favorite Person</h3>
-          <p class="timeline-desc">Every day I find new reasons to admire you, and I can't wait for all the chapters still waiting for us ahead.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== PAGE 5: REASONS & SURPRISE ==================== -->
-    <section id="page-reasons" class="page-view">
-      <div class="section-header">
-        <h2 class="serif-title">6 Little Reasons I Adore You</h2>
-        <p>Tap each card to flip it over</p>
-      </div>
-
-      <div class="reasons-grid">
-        <div class="flip-card" onclick="this.classList.toggle('flipped')">
-          <div class="flip-inner">
-            <div class="flip-front">
-              <span>☀️</span>
-              <strong>Reason #1</strong>
-              <small>Tap to reveal</small>
+        <div class="reasons-grid">
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <span>☀️</span>
+                <strong>Reason #1</strong>
+                <small>Tap to reveal</small>
+              </div>
+              <div class="flip-back">Your smile instantly melts away any stress I've had all day.</div>
             </div>
-            <div class="flip-back">Your smile instantly melts away any stress I've had all day.</div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <span>🌸</span>
+                <strong>Reason #2</strong>
+                <small>Tap to reveal</small>
+              </div>
+              <div class="flip-back">The genuine kindness and care you show to the people around you.</div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <span>✨</span>
+                <strong>Reason #3</strong>
+                <small>Tap to reveal</small>
+              </div>
+              <div class="flip-back">How effortless it feels to just be myself whenever I am with you.</div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <span>🎶</span>
+                <strong>Reason #4</strong>
+                <small>Tap to reveal</small>
+              </div>
+              <div class="flip-back">Your laugh—it is easily my favorite sound in the entire world.</div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <span>🌙</span>
+                <strong>Reason #5</strong>
+                <small>Tap to reveal</small>
+              </div>
+              <div class="flip-back">The way you remember tiny details that nobody else ever notices.</div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <span>💫</span>
+                <strong>Reason #6</strong>
+                <small>Tap to reveal</small>
+              </div>
+              <div class="flip-back">Because with you, every future dream feels brighter and possible.</div>
+            </div>
           </div>
         </div>
 
-        <div class="flip-card" onclick="this.classList.toggle('flipped')">
-          <div class="flip-inner">
-            <div class="flip-front">
-              <span>🌸</span>
-              <strong>Reason #2</strong>
-              <small>Tap to reveal</small>
-            </div>
-            <div class="flip-back">The genuine kindness and care you show to the people around you.</div>
-          </div>
+        <div class="hug-box">
+          <h3 class="serif-title" style="font-size: 1.9rem; margin-bottom: 8px;">Need a Little Extra Love Right Now?</h3>
+          <p style="color: var(--text-muted); margin-bottom: 18px;">Tap the button below whenever you miss me</p>
+          <button class="btn-primary" onclick="sendHugBurst(event)">Send a Virtual Hug & Kiss 💖</button>
+          <p id="hugMessage" style="margin-top: 14px; font-weight: 600; color: var(--rose-deep); min-height: 24px;"></p>
         </div>
+      </section>
 
-        <div class="flip-card" onclick="this.classList.toggle('flipped')">
-          <div class="flip-inner">
-            <div class="flip-front">
-              <span>✨</span>
-              <strong>Reason #3</strong>
-              <small>Tap to reveal</small>
-            </div>
-            <div class="flip-back">How effortless it feels to just be myself whenever I am with you.</div>
-          </div>
-        </div>
+    </main>
 
-        <div class="flip-card" onclick="this.classList.toggle('flipped')">
-          <div class="flip-inner">
-            <div class="flip-front">
-              <span>🎶</span>
-              <strong>Reason #4</strong>
-              <small>Tap to reveal</small>
-            </div>
-            <div class="flip-back">Your laugh—it is easily my favorite sound in the entire world.</div>
-          </div>
-        </div>
-
-        <div class="flip-card" onclick="this.classList.toggle('flipped')">
-          <div class="flip-inner">
-            <div class="flip-front">
-              <span>🌙</span>
-              <strong>Reason #5</strong>
-              <small>Tap to reveal</small>
-            </div>
-            <div class="flip-back">The way you remember tiny details that nobody else ever notices.</div>
-          </div>
-        </div>
-
-        <div class="flip-card" onclick="this.classList.toggle('flipped')">
-          <div class="flip-inner">
-            <div class="flip-front">
-              <span>💫</span>
-              <strong>Reason #6</strong>
-              <small>Tap to reveal</small>
-            </div>
-            <div class="flip-back">Because with you, every future dream feels brighter and possible.</div>
-          </div>
-        </div>
+    <!-- ==================== LIGHTBOX MODAL (VIEW ONLY) ==================== -->
+    <div class="modal-backdrop" id="lightboxModal" onclick="closeLightbox(event)">
+      <div class="modal-panel" style="text-align: center;">
+        <button class="modal-close" onclick="closeLightbox(event)" aria-label="Close">✕</button>
+        <div id="lightboxMedia" style="border-radius: 16px; overflow: hidden; margin-bottom: 14px;"></div>
+        <h4 id="lightboxTitle" class="script-accent" style="font-size: 1.8rem;"></h4>
+        <p id="lightboxDesc" style="color: var(--text-muted); font-size: 0.92rem; margin-top: 4px;"></p>
       </div>
-
-      <div class="hug-box">
-        <h3 class="serif-title" style="font-size: 1.9rem; margin-bottom: 8px;">Need a Little Extra Love Right Now?</h3>
-        <p style="color: var(--text-muted); margin-bottom: 18px;">Tap the button below whenever you miss me</p>
-        <button class="btn-primary" onclick="sendHugBurst(event)">Send a Virtual Hug & Kiss 💖</button>
-        <p id="hugMessage" style="margin-top: 14px; font-weight: 600; color: var(--rose-deep); min-height: 24px;"></p>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ==================== PERSONALIZE MODAL ==================== -->
-  <div class="modal-backdrop" id="customizerModal">
-    <div class="modal-panel">
-      <button class="modal-close" onclick="closeCustomizer()" aria-label="Close">✕</button>
-      <h3 class="serif-title" style="font-size: 1.8rem; margin-bottom: 4px;">Personalize Your Website</h3>
-      <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 16px;">Customize names, anniversary date, and your love letter.</p>
-
-      <div class="form-group">
-        <label for="inputHerName">Her Name / Nickname</label>
-        <input type="text" id="inputHerName" placeholder="e.g., My Love, Sarah" />
-      </div>
-
-      <div class="form-group">
-        <label for="inputMyName">Your Name</label>
-        <input type="text" id="inputMyName" placeholder="e.g., Yours Always" />
-      </div>
-
-      <div class="form-group">
-        <label for="inputStartDate">Special Date Together</label>
-        <input type="date" id="inputStartDate" />
-      </div>
-
-      <div class="form-group">
-        <label for="inputLetter">Your Love Letter Message</label>
-        <textarea id="inputLetter" rows="5"></textarea>
-      </div>
-
-      <button class="btn-primary" style="width: 100%;" onclick="savePersonalization()">Save & Update Page ♥</button>
     </div>
-  </div>
 
-  <!-- ==================== LIGHTBOX MODAL ==================== -->
-  <div class="modal-backdrop" id="lightboxModal" onclick="closeLightbox(event)">
-    <div class="modal-panel" style="text-align: center;">
-      <button class="modal-close" onclick="closeLightbox(event)" aria-label="Close">✕</button>
-      <div id="lightboxMedia" style="border-radius: 16px; overflow: hidden; margin-bottom: 14px;"></div>
-      <h4 id="lightboxTitle" class="script-accent" style="font-size: 1.8rem;"></h4>
-      <p id="lightboxDesc" style="color: var(--text-muted); font-size: 0.92rem; margin-top: 4px;"></p>
-    </div>
   </div>
 
   <script>
-    // 1. Ambient Floating Hearts
+    // ================= 1. SURVEY / IDENTITY VERIFICATION =================
+    function verifyGirlfriend(event) {
+      event.preventDefault();
+
+      const fullNameInput = document.getElementById('qFullName').value.trim().toLowerCase().replace(/\s+/g, ' ');
+      const birthdayInput = document.getElementById('qBirthday').value.trim().toLowerCase().replace(/\s+/g, ' ');
+      const passwordInput = document.getElementById('qPassword').value.trim();
+
+      const validName = fullNameInput === 'anika abtahi lamia';
+      const validBirthday = ['29 march', 'march 29', '29th march', 'march 29th', '29/03', '29-03', '29.03'].includes(birthdayInput);
+      const validPassword = passwordInput === 'Lamia_pagli';
+
+      const errorEl = document.getElementById('authError');
+      const cardEl = document.getElementById('authCard');
+
+      if (validName && validBirthday && validPassword) {
+        errorEl.classList.remove('visible');
+        sessionStorage.setItem('lamia_verified', 'true');
+        unlockWebsite();
+      } else {
+        errorEl.classList.add('visible');
+        cardEl.classList.remove('shake');
+        void cardEl.offsetWidth; // trigger reflow for shake animation
+        cardEl.classList.add('shake');
+      }
+    }
+
+    function unlockWebsite() {
+      document.getElementById('authGate').classList.add('unlocked');
+      document.getElementById('protectedApp').classList.add('revealed');
+    }
+
+    // Keep unlocked during current tab session if already verified
+    if (sessionStorage.getItem('lamia_verified') === 'true') {
+      unlockWebsite();
+    }
+
+    // ================= 2. AMBIENT FLOATING HEARTS =================
     function createAmbientHearts() {
       const container = document.getElementById('ambientBg');
       const symbols = ['♥', '♡', '✿', '✦'];
@@ -1113,7 +1225,7 @@ No matter where life takes us next, my favorite place will always be right besid
       }
     }
 
-    // 2. Multi-Page Navigation
+    // ================= 3. MULTI-PAGE NAVIGATION =================
     function switchPage(pageId, btnEl) {
       document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
@@ -1127,49 +1239,56 @@ No matter where life takes us next, my favorite place will always be right besid
       switchPage(pageId, targetBtn);
     }
 
-    // 3. Envelope Reveal
+    // ================= 4. ENVELOPE REVEAL =================
     function openEnvelope() {
       document.getElementById('envelopeBox').style.display = 'none';
       document.getElementById('letterPaper').classList.add('open');
     }
 
-    // 4. Curated Artistic Photo Templates + Local Upload Support
+    // ================= 5. PHOTO TEMPLATES (EDITABLE ONLY IN CODE) =================
+    // To add your own real photos, add imageUrl: 'your-photo.jpg' to any item below
     const memoryTemplates = [
       {
         title: 'Golden Sunset Walk',
         note: 'Where time stood still just for us',
         gradient: ['#fda4af', '#fb7185', '#f43f5e'],
-        icon: '🌅'
+        icon: '🌅',
+        imageUrl: ''
       },
       {
         title: 'Coffee & Laughter',
         note: 'My favorite date spot with my favorite person',
         gradient: ['#fbcfe8', '#f472b6', '#db2777'],
-        icon: '☕'
+        icon: '☕',
+        imageUrl: ''
       },
       {
         title: 'Stargazing Night',
         note: 'Wishing on every star beside you',
         gradient: ['#c4b5fd', '#a78bfa', '#7c3aed'],
-        icon: '✨'
+        icon: '✨',
+        imageUrl: ''
       },
       {
         title: 'Blooming Together',
         note: 'Every season is brighter with you',
         gradient: ['#fecdd3', '#fda4af', '#e11d48'],
-        icon: '🌸'
+        icon: '🌸',
+        imageUrl: ''
       },
       {
         title: 'Spontaneous Adventure',
         note: 'No map needed as long as I have your hand',
         gradient: ['#fed7aa', '#fb923c', '#ea580c'],
-        icon: '🧭'
+        icon: '🧭',
+        imageUrl: ''
       },
       {
         title: 'Forever Keepsake',
-        note: 'Tap "Add Photo" to place your favorite picture here',
+        note: 'Every moment with you is a memory I treasure',
         gradient: ['#fecdd3', '#f43f5e', '#9f1239'],
-        icon: '💖'
+        icon: '💖',
+        imageUrl: ''
       }
     ];
 
@@ -1188,7 +1307,7 @@ No matter where life takes us next, my favorite place will always be right besid
           <circle cx="320" cy="70" r="65" fill="rgba(255,255,255,0.16)" />
           <circle cx="80" cy="240" r="90" fill="rgba(255,255,255,0.12)" />
           <text x="200" y="142" text-anchor="middle" font-size="54">${item.icon}</text>
-          <text x="200" y="190" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-style="italic" font-size="18" opacity="0.95">Memory Template #${index + 1}</text>
+          <text x="200" y="190" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-style="italic" font-size="18" opacity="0.95">${item.title}</text>
         </svg>
       `;
     }
@@ -1200,10 +1319,8 @@ No matter where life takes us next, my favorite place will always be right besid
         const card = document.createElement('div');
         card.className = 'polaroid-card';
         card.innerHTML = `
-          <div class="photo-frame" id="frame-${idx}" onclick="openLightbox(${idx})">
-            ${item.customImg ? `<img src="${item.customImg}" alt="${item.title}" />` : buildTemplateSVG(item, idx)}
-            <button class="upload-badge" onclick="event.stopPropagation(); triggerUpload(${idx})">📷 Add Photo</button>
-            <input type="file" id="file-${idx}" accept="image/*" style="display:none" onchange="handlePhotoUpload(event, ${idx})" />
+          <div class="photo-frame" onclick="openLightbox(${idx})">
+            ${item.imageUrl ? `<img src="${item.imageUrl}" alt="${item.title}" />` : buildTemplateSVG(item, idx)}
           </div>
           <div class="polaroid-caption">
             <div class="polaroid-title">${item.title}</div>
@@ -1214,26 +1331,11 @@ No matter where life takes us next, my favorite place will always be right besid
       });
     }
 
-    function triggerUpload(idx) {
-      document.getElementById(`file-${idx}`).click();
-    }
-
-    function handlePhotoUpload(event, idx) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        memoryTemplates[idx].customImg = e.target.result;
-        renderGallery();
-      };
-      reader.readAsDataURL(file);
-    }
-
     function openLightbox(idx) {
       const item = memoryTemplates[idx];
       const mediaBox = document.getElementById('lightboxMedia');
-      mediaBox.innerHTML = item.customImg
-        ? `<img src="${item.customImg}" alt="${item.title}" style="width:100%; max-height:60vh; object-fit:cover; display:block;" />`
+      mediaBox.innerHTML = item.imageUrl
+        ? `<img src="${item.imageUrl}" alt="${item.title}" style="width:100%; max-height:60vh; object-fit:cover; display:block;" />`
         : buildTemplateSVG(item, idx);
       document.getElementById('lightboxTitle').textContent = item.title;
       document.getElementById('lightboxDesc').textContent = item.note;
@@ -1246,9 +1348,9 @@ No matter where life takes us next, my favorite place will always be right besid
       }
     }
 
-    // 5. Virtual Hug Heart Burst
+    // ================= 6. VIRTUAL HUG HEART BURST =================
     const sweetNotes = [
-      'Sending you the biggest, warmest hug right now! 🤗♥',
+      'Sending you the biggest, warmest hug right now, Lamia! 🤗♥',
       'A thousand kisses on your forehead! 😘✨',
       'Reminder: You are my favorite person in the whole world! 💖',
       'Counting down the moments until I see your smile again! 🌸'
@@ -1280,8 +1382,9 @@ No matter where life takes us next, my favorite place will always be right besid
       }
     }
 
-    // 6. Live Love Counter & Personalization
-    let startTimestamp = new Date(Date.now() - 365 * 24 * 60 * 60 * 1000).getTime();
+    // ================= 7. LIVE LOVE COUNTER (CHANGE START DATE IN CODE) =================
+    // Set your actual relationship start date here (YYYY-MM-DDTHH:MM:SS)
+    const startTimestamp = new Date('2025-11-30T00:00:00').getTime();
 
     function updateCounter() {
       const now = Date.now();
@@ -1297,38 +1400,6 @@ No matter where life takes us next, my favorite place will always be right besid
       document.getElementById('countSecs').textContent = String(secs).padStart(2, '0');
     }
 
-    function openCustomizer() {
-      document.getElementById('inputHerName').value = document.getElementById('headerHerName').textContent;
-      document.getElementById('inputMyName').value = document.getElementById('letterMyName').textContent;
-      document.getElementById('inputLetter').value = document.getElementById('letterContent').textContent;
-      document.getElementById('customizerModal').classList.add('open');
-    }
-
-    function closeCustomizer() {
-      document.getElementById('customizerModal').classList.remove('open');
-    }
-
-    function savePersonalization() {
-      const herName = document.getElementById('inputHerName').value.trim() || 'My Love';
-      const myName = document.getElementById('inputMyName').value.trim() || 'Yours Always';
-      const dateVal = document.getElementById('inputStartDate').value;
-      const letterText = document.getElementById('inputLetter').value.trim();
-
-      document.getElementById('headerHerName').textContent = herName;
-      document.getElementById('heroHerName').textContent = herName;
-      document.getElementById('envelopeHerName').textContent = herName;
-      document.getElementById('letterHerName').textContent = herName;
-      document.getElementById('letterMyName').textContent = myName;
-      if (letterText) {
-        document.getElementById('letterContent').textContent = letterText;
-      }
-      if (dateVal) {
-        startTimestamp = new Date(dateVal + 'T00:00:00').getTime();
-        updateCounter();
-      }
-      closeCustomizer();
-    }
-
     // Initialize
     createAmbientHearts();
     renderGallery();
@@ -1337,3 +1408,4 @@ No matter where life takes us next, my favorite place will always be right besid
   </script>
 </body>
 </html>
+  
