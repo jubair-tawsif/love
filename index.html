@@ -1194,7 +1194,7 @@ No matter where life takes us next, my favorite place will always be right besid
       } else {
         errorEl.classList.add('visible');
         cardEl.classList.remove('shake');
-        void cardEl.offsetWidth; // trigger reflow for shake animation
+        void cardEl.offsetWidth;
         cardEl.classList.add('shake');
       }
     }
@@ -1204,7 +1204,6 @@ No matter where life takes us next, my favorite place will always be right besid
       document.getElementById('protectedApp').classList.add('revealed');
     }
 
-    // Keep unlocked during current tab session if already verified
     if (sessionStorage.getItem('lamia_verified') === 'true') {
       unlockWebsite();
     }
@@ -1245,8 +1244,7 @@ No matter where life takes us next, my favorite place will always be right besid
       document.getElementById('letterPaper').classList.add('open');
     }
 
-    // ================= 5. PHOTO TEMPLATES (EDITABLE ONLY IN CODE) =================
-    // Place these 6 image files in the same folder as this HTML file (or replace imageUrl with hosted URLs)
+    // ================= 5. PHOTO TEMPLATES =================
     const memoryTemplates = [
       {
         title: 'Blooming Flowers',
@@ -1318,11 +1316,10 @@ No matter where life takes us next, my favorite place will always be right besid
       memoryTemplates.forEach((item, idx) => {
         const card = document.createElement('div');
         card.className = 'polaroid-card';
-        const fallbackSVG = buildTemplateSVG(item, idx).replace(/"/g, '&quot;');
         card.innerHTML = `
           <div class="photo-frame" onclick="openLightbox(${idx})">
             ${item.imageUrl
-              ? `<img src="${item.imageUrl}" alt="${item.title}" onerror="this.outerHTML='${fallbackSVG}'" />`
+              ? `<img src="${encodeURI(item.imageUrl)}" alt="${item.title}" />`
               : buildTemplateSVG(item, idx)}
           </div>
           <div class="polaroid-caption">
@@ -1330,6 +1327,12 @@ No matter where life takes us next, my favorite place will always be right besid
             <div class="polaroid-note">${item.note}</div>
           </div>
         `;
+        const img = card.querySelector('img');
+        if (img) {
+          img.addEventListener('error', () => {
+            img.parentElement.innerHTML = buildTemplateSVG(item, idx);
+          });
+        }
         grid.appendChild(card);
       });
     }
@@ -1337,10 +1340,21 @@ No matter where life takes us next, my favorite place will always be right besid
     function openLightbox(idx) {
       const item = memoryTemplates[idx];
       const mediaBox = document.getElementById('lightboxMedia');
-      const fallbackSVG = buildTemplateSVG(item, idx).replace(/"/g, '&quot;');
-      mediaBox.innerHTML = item.imageUrl
-        ? `<img src="${item.imageUrl}" alt="${item.title}" style="width:100%; max-height:60vh; object-fit:cover; display:block;" onerror="this.outerHTML='${fallbackSVG}'" />`
-        : buildTemplateSVG(item, idx);
+      mediaBox.innerHTML = '';
+
+      if (item.imageUrl) {
+        const img = document.createElement('img');
+        img.src = encodeURI(item.imageUrl);
+        img.alt = item.title;
+        img.style.cssText = 'width:100%; max-height:60vh; object-fit:cover; display:block;';
+        img.addEventListener('error', () => {
+          mediaBox.innerHTML = buildTemplateSVG(item, idx);
+        });
+        mediaBox.appendChild(img);
+      } else {
+        mediaBox.innerHTML = buildTemplateSVG(item, idx);
+      }
+
       document.getElementById('lightboxTitle').textContent = item.title;
       document.getElementById('lightboxDesc').textContent = item.note;
       document.getElementById('lightboxModal').classList.add('open');
@@ -1386,8 +1400,7 @@ No matter where life takes us next, my favorite place will always be right besid
       }
     }
 
-    // ================= 7. LIVE LOVE COUNTER (CHANGE START DATE IN CODE) =================
-    // Set your actual relationship start date here (YYYY-MM-DDTHH:MM:SS)
+    // ================= 7. LIVE LOVE COUNTER =================
     const startTimestamp = new Date('2026-06-10T00:00:00').getTime();
 
     function updateCounter() {
