@@ -23,7 +23,7 @@
       --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -970,19 +970,19 @@
 
           <div class="counter-grid" aria-label="Time Together Counter">
             <div class="counter-box">
-              <span class="counter-num" id="countDays">365</span>
+              <span class="counter-num" id="countDays">175</span>
               <span class="counter-label">Days</span>
             </div>
             <div class="counter-box">
-              <span class="counter-num" id="countHours">14</span>
+              <span class="counter-num" id="countHours">00</span>
               <span class="counter-label">Hours</span>
             </div>
             <div class="counter-box">
-              <span class="counter-num" id="countMins">28</span>
+              <span class="counter-num" id="countMins">00</span>
               <span class="counter-label">Minutes</span>
             </div>
             <div class="counter-box">
-              <span class="counter-num" id="countSecs">45</span>
+              <span class="counter-num" id="countSecs">00</span>
               <span class="counter-label">Seconds</span>
             </div>
           </div>
@@ -1246,49 +1246,49 @@ No matter where life takes us next, my favorite place will always be right besid
     }
 
     // ================= 5. PHOTO TEMPLATES (EDITABLE ONLY IN CODE) =================
-    // To add your own real photos, add imageUrl: 'your-photo.jpg' to any item below
+    // Place these 6 image files in the same folder as this HTML file (or replace imageUrl with hosted URLs)
     const memoryTemplates = [
       {
-        title: 'Golden Sunset Walk',
-        note: 'Where time stood still just for us',
+        title: 'Blooming Flowers',
+        note: 'Sweet blooms that remind me of you',
         gradient: ['#fda4af', '#fb7185', '#f43f5e'],
-        icon: '🌅',
-        imageUrl: ''
-      },
-      {
-        title: 'Coffee & Laughter',
-        note: 'My favorite date spot with my favorite person',
-        gradient: ['#fbcfe8', '#f472b6', '#db2777'],
-        icon: '☕',
-        imageUrl: ''
-      },
-      {
-        title: 'Stargazing Night',
-        note: 'Wishing on every star beside you',
-        gradient: ['#c4b5fd', '#a78bfa', '#7c3aed'],
-        icon: '✨',
-        imageUrl: ''
-      },
-      {
-        title: 'Blooming Together',
-        note: 'Every season is brighter with you',
-        gradient: ['#fecdd3', '#fda4af', '#e11d48'],
         icon: '🌸',
-        imageUrl: ''
+        imageUrl: 'WhatsApp Image 2026-12-02 at 4.56.54 PM.jpeg'
       },
       {
-        title: 'Spontaneous Adventure',
-        note: 'No map needed as long as I have your hand',
+        title: 'Moonlit Canvas',
+        note: 'A little painted night sky under the crescent moon',
+        gradient: ['#c4b5fd', '#a78bfa', '#7c3aed'],
+        icon: '🌙',
+        imageUrl: 'art.jpg.jpeg'
+      },
+      {
+        title: 'Tiny Petals',
+        note: 'Little blossoms gathered along the way',
+        gradient: ['#fbcfe8', '#f472b6', '#db2777'],
+        icon: '🌼',
+        imageUrl: 'flower.jpg.jpeg'
+      },
+      {
+        title: 'Holding Hands',
+        note: 'My favorite place is right beside you',
+        gradient: ['#fecdd3', '#fda4af', '#e11d48'],
+        icon: '🤝',
+        imageUrl: 'hand.jpg.jpeg'
+      },
+      {
+        title: 'Riverside Ice Cream',
+        note: 'Sweet treats with a view by the water',
         gradient: ['#fed7aa', '#fb923c', '#ea580c'],
-        icon: '🧭',
-        imageUrl: ''
+        icon: '🍨',
+        imageUrl: 'icecream.jpg.jpeg'
       },
       {
-        title: 'Forever Keepsake',
-        note: 'Every moment with you is a memory I treasure',
+        title: 'Afternoon Noodles',
+        note: 'Simple outdoor snacks and good company',
         gradient: ['#fecdd3', '#f43f5e', '#9f1239'],
-        icon: '💖',
-        imageUrl: ''
+        icon: '🍜',
+        imageUrl: 'snacke.jpg.jpeg'
       }
     ];
 
@@ -1318,9 +1318,12 @@ No matter where life takes us next, my favorite place will always be right besid
       memoryTemplates.forEach((item, idx) => {
         const card = document.createElement('div');
         card.className = 'polaroid-card';
+        const fallbackSVG = buildTemplateSVG(item, idx).replace(/"/g, '&quot;');
         card.innerHTML = `
           <div class="photo-frame" onclick="openLightbox(${idx})">
-            ${item.imageUrl ? `<img src="${item.imageUrl}" alt="${item.title}" />` : buildTemplateSVG(item, idx)}
+            ${item.imageUrl
+              ? `<img src="${item.imageUrl}" alt="${item.title}" onerror="this.outerHTML='${fallbackSVG}'" />`
+              : buildTemplateSVG(item, idx)}
           </div>
           <div class="polaroid-caption">
             <div class="polaroid-title">${item.title}</div>
@@ -1334,8 +1337,9 @@ No matter where life takes us next, my favorite place will always be right besid
     function openLightbox(idx) {
       const item = memoryTemplates[idx];
       const mediaBox = document.getElementById('lightboxMedia');
+      const fallbackSVG = buildTemplateSVG(item, idx).replace(/"/g, '&quot;');
       mediaBox.innerHTML = item.imageUrl
-        ? `<img src="${item.imageUrl}" alt="${item.title}" style="width:100%; max-height:60vh; object-fit:cover; display:block;" />`
+        ? `<img src="${item.imageUrl}" alt="${item.title}" style="width:100%; max-height:60vh; object-fit:cover; display:block;" onerror="this.outerHTML='${fallbackSVG}'" />`
         : buildTemplateSVG(item, idx);
       document.getElementById('lightboxTitle').textContent = item.title;
       document.getElementById('lightboxDesc').textContent = item.note;
@@ -1384,7 +1388,7 @@ No matter where life takes us next, my favorite place will always be right besid
 
     // ================= 7. LIVE LOVE COUNTER (CHANGE START DATE IN CODE) =================
     // Set your actual relationship start date here (YYYY-MM-DDTHH:MM:SS)
-    const startTimestamp = new Date('2025-11-30T00:00:00').getTime();
+    const startTimestamp = new Date('2026-06-10T00:00:00').getTime();
 
     function updateCounter() {
       const now = Date.now();
@@ -1408,4 +1412,3 @@ No matter where life takes us next, my favorite place will always be right besid
   </script>
 </body>
 </html>
-  
